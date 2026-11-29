@@ -14,6 +14,8 @@ The application uses a layered architecture:
 
 The primary quality attribute is **Modifiability**. The UI depends on `ExpenseService`; the service depends on a repository contract; concrete persistence details are isolated in adapters. This allows storage implementations to be replaced without changing UI components.
 
+[Open the live app](https://spendwise360-expense-tracker.netlify.app/)
+
 ## Run locally
 
 Requirements: Node.js 18+ and npm.
@@ -49,10 +51,14 @@ For GitHub Pages, configure the Vite base path to match the repository name befo
 
 ## Project documentation
 
-- `docs/architecture-report.md` — report draft and evaluation plan.
+- [Final architecture report (PDF)](docs/SpendWise-360-Architecture-Report.pdf) and its [Markdown source](docs/architecture-report.md).
 - `docs/architecture-views.md` — context, component and deployment diagrams.
 - `docs/adr/` — architecture decision records.
-- `docs/testing-evidence.md` — test plan and evidence template.
+- `docs/testing-evidence.md` — test results and storage-switch evidence.
+
+## Tools and assistance
+
+The project uses JavaScript, React, Vite, Recharts, Lucide React, idb, and Vitest. Testing Library is configured for UI test setup. ChatGPT assisted with project scaffolding, documentation, and GitHub setup.
 
 ## Scope and limitations
 

@@ -1,39 +1,18 @@
 # Testing and Modifiability Evidence
 
-## Automated checks
-
-Run:
-
-```bash
-npm install
-npm test
-npm run build
-```
-
-Tests currently included:
-- Domain validation rejects a blank description and non-positive amount.
-- Monthly summary totals only records in the requested month and groups by category.
-- localStorage repository supports create, read, update and delete.
-
-Fill in actual results after executing the commands:
-
-| Check | Actual result | Evidence |
+| Check | Result | Evidence |
 |---|---|---|
-| `npm test` | TO BE RUN | Attach terminal screenshot/output |
-| `npm run build` | TO BE RUN | Attach terminal screenshot/output |
-| Create/edit/delete expense in UI | TO BE VERIFIED | Screenshot or demo timestamp |
-| Switch localStorage → IndexedDB | TO BE VERIFIED | Before/after screenshot |
-| Switch IndexedDB → localStorage | TO BE VERIFIED | Before/after screenshot |
-| Mobile responsive layout | TO BE VERIFIED | Mobile viewport screenshot |
+| `npm test` | Passed | 3 tests passed across 2 test files. The suite covers expense validation, monthly summaries and localStorage create/read/update/delete operations. |
+| `npm run build` | Passed | Vite generated the production HTML, CSS and JavaScript in `dist/`. |
+| localStorage to IndexedDB | Passed | The student confirmed that the same sample expense descriptions and amounts remained visible after switching in the deployed app. |
+| IndexedDB to localStorage | Passed | The student confirmed that the same records remained visible after switching back. |
+| Public production URL | Passed | The student confirmed the Netlify app opened in an incognito window without signing in. |
+| Full mobile layout and manual UI edit/delete walkthrough | Pending evidence | The checks above cover the storage switch and automated localStorage operations. |
 
 ## Modifiability experiment
 
-1. Add at least three sample expenses using localStorage.
-2. Record the current provider and number of records.
-3. Switch to IndexedDB in Settings.
-4. Confirm all records and values remain available.
-5. Create, edit and delete a record using IndexedDB.
-6. Switch back to localStorage and verify data availability.
-7. Record the source files changed to implement or select the adapter.
+In Settings, select localStorage, enter sample expenses, and open Overview to see the records. Select IndexedDB in Settings and return to Overview. Select localStorage again and verify the same records. The acceptance measure for this manual check was that expense descriptions and amounts stayed visible after both switches. The student observed that result.
 
-**Acceptance measure:** switching the active provider should not require modifications to React page components or ExpenseService. Record the exact observed result; do not claim success until manually verified.
+The existing UI changes providers through `useExpenses`, which creates the target adapter via `RepositoryFactory` and copies records through the service before updating the active adapter. Source inspection establishes where the storage decision is made. A separate adapter-addition experiment would be needed to quantify code changes for a new provider.
+
+[Live app](https://spendwise360-expense-tracker.netlify.app/)

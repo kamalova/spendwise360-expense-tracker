@@ -82,7 +82,7 @@ The Domain module contains pure validation, normalization and monthly summary fu
 
 ### 4.3 Deployment view
 
-The app is built into static HTML, CSS and JavaScript assets and deployed to a static hosting provider such as Vercel or Netlify. A user's browser downloads and executes the app. Expense data remains in that browser's localStorage or IndexedDB. Hosting serves the application files but does not store expense records.
+The app is built into static HTML, CSS and JavaScript assets and deployed to [Netlify](https://spendwise360-expense-tracker.netlify.app/). A user's browser downloads and executes the app. Expense data remains in that browser's localStorage or IndexedDB. Hosting serves the application files but does not store expense records.
 
 See `architecture-views.md` for Mermaid diagrams.
 
@@ -101,17 +101,13 @@ The application is implemented with React and Vite. Recharts provides a category
 
 The automated tests cover expense validation, monthly summary calculations and localStorage repository create/read/update/delete behavior. Run `npm test` and `npm run build` to verify the current source.
 
-### Modifiability evaluation plan
+### Modifiability evaluation
 
-To demonstrate the main quality attribute:
-1. Run the app using localStorage and create several sample expenses.
-2. Open Settings and switch to IndexedDB.
-3. Confirm that the records are still present.
-4. Add, edit and delete a record while IndexedDB is active.
-5. Switch back to localStorage and confirm records remain available.
-6. Record the changed files and test results.
+The storage-switch test was performed in the deployed app using sample expenses. Starting with localStorage, the records were checked after switching to IndexedDB and again after switching back to localStorage. The same expense descriptions and amounts remained visible after both switches. Both directions met the runtime acceptance measure: records remained available after changing the active provider.
 
-The architectural acceptance measure for a storage adapter addition is that the Presentation and Service layers do not require edits. Capture a Git diff or commit comparison as evidence. Record actual test counts, build results, and screenshots after running the project; do not report unexecuted tests as passed.
+Source inspection showed that the hook selects the target via RepositoryFactory and calls the existing service to copy records before switching. Both storage adapters implement the same contract. The runtime check exercises the existing adapters. A separate adapter-addition experiment would be needed to measure the number of files changed for a new provider.
+
+The local automated suite passed all three tests across two test files. The production build succeeded. The checks cover validation, monthly summaries and localStorage operations. The IndexedDB switching result comes from the manual check.
 
 ## 7. Limitations and future work
 
@@ -119,4 +115,4 @@ The current application is a local browser prototype. Data is not encrypted, syn
 
 ## 8. Conclusion
 
-SpendWise 360 demonstrates a layered architecture in which UI, use cases, domain rules and persistence are separated. A repository contract and interchangeable browser-storage adapters support the central modifiability goal. The quality-attribute claim should be supported in the final submission by actual build/test output, screenshots and a documented storage-switch experiment.
+SpendWise 360 demonstrates a layered architecture in which UI, use cases, domain rules and persistence are separated. A repository contract and interchangeable browser-storage adapters support the central modifiability goal. The manual storage-switch experiment confirmed that existing records remained visible after switching in both directions.
