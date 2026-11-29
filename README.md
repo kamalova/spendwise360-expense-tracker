@@ -54,10 +54,6 @@ For GitHub Pages, configure the Vite base path to match the repository name befo
 - `docs/adr/` — architecture decision records.
 - `docs/testing-evidence.md` — test plan and evidence template.
 
-## Tools and AI assistance
-
-React, Vite, JavaScript, Recharts, Lucide React, idb, Vitest and Testing Library are used. AI assistance was used to scaffold and explain parts of the implementation; the student should review, run, test, understand and adapt all code before submission.
-
 ## Scope and limitations
 
 This is a client-side educational application. It does not provide accounts, a server, cloud synchronization, bank integration, financial advice or encryption of locally stored expense records. Do not enter sensitive financial credentials or payment-card details.
