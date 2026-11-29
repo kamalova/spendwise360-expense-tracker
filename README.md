@@ -1,6 +1,6 @@
 # SpendWise 360
 
-**An Adaptive Personal Finance and Expense Intelligence System** — CMPS 570 Software Architecture, Project 13.
+**An Adaptive Personal Finance and Expense Intelligence System** — CMPS 570 Software Architecture, Final Project Week 14
 
 SpendWise 360 is a responsive, browser-based expense tracker. It supports creating, editing, deleting, searching and filtering expenses; monthly totals and category summaries; CSV export; and switching between localStorage and IndexedDB persistence.
 
