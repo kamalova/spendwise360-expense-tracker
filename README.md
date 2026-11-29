@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+
 
 ## Test and build
 
